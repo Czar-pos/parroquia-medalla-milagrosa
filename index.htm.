@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parroquia Nuestra Señora de la Medalla Milagrosa — Mosquera</title>
+  <style>
+    :root {
+      --logo-size: 170px;       /* Tamaño base del logo (ajustable en vivo) */
+      --motion-strength: 18;    /* Intensidad parallax en px */
+      --accent: #1565c0;        /* Azul oficial de la parroquia */
+      --accent-dark: #0d47a1;
+      --bg-1: #f4f8fc;
+      --bg-2: #e3effa;
+      --text: #162436;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 15%, var(--bg-2), var(--bg-1) 60%);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 84px;
+    }
+
+    /* Halo reactivo al ratón */
+    .halo {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(21,101,192,0.16), transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      left: 50%;
+      top: 35%;
+      transition: left 0.15s ease-out, top 0.15s ease-out;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(21, 101, 192, 0.14);
+      border-radius: 28px;
+      padding: 36px 26px 32px;
+      box-shadow: 0 20px 50px rgba(13, 71, 161, 0.12);
+      text-align: center;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(13, 71, 161, 0.12);
+      transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+      transition: transform 0.12s ease-out;
+      will-change: transform;
+    }
+
+    .logo-wrap img {
+      width: var(--logo-size);
+      max-width: 72vw;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 50%;
+    }
+
+    h1 {
+      margin: 22px 0 10px;
+      font-size: clamp(1.45rem, 3.5vw, 2.1rem);
+      color: var(--accent-dark);
+      line-height: 1.2;
+    }
+
+    .lead {
+      margin: 0 auto 22px;
+      max-width: 540px;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+
+    .chip {
+      background: rgba(21, 101, 192, 0.08);
+      color: var(--accent-dark);
+      border: 1px solid rgba(21, 101, 192, 0.18);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .cta-box {
+      margin-top: 10px;
+      padding: 22px 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(22,163,74,0.1), rgba(21,101,192,0.08));
+      border: 1px solid rgba(22,163,74,0.25);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.08rem;
+      padding: 15px 28px;
+      border-radius: 999px;
+      box-shadow: 0 12px 26px rgba(21, 128, 61, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(21, 128, 61, 0.36);
+    }
+
+    /* Panel de configuración en la misma pantalla */
+    .config-toggle {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      background: var(--accent-dark);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(13, 71, 161, 0.3);
+    }
+
+    .config-panel {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 72px;
+      z-index: 30;
+      width: min(330px, calc(100vw - 36px));
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    .config-panel.open { display: block; }
+    .config-panel h2 { margin: 0 0 12px; font-size: 1rem; color: var(--accent-dark); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 600; margin-bottom: 4px; }
+    .field input[type="range"], .field input[type="text"], .field input[type="color"] { width: 100%; }
+
+    .panel-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .panel-actions button {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .panel-actions button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .status-msg { margin-top: 8px; font-size: 0.82rem; color: var(--whatsapp-dark); min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="halo" id="halo"></div>
+
+  <main class="card" id="card">
+    <div class="logo-wrap" id="logoWrap">
+      <img
+        id="logoImg"
+        src="1000265096.jpg"
+        alt="Logo oficial Parroquia Nuestra Señora de la Medalla Milagrosa — Mosquera"
+      />
+    </div>
+
+    <h1>Con Cristo, salgamos a sembrar</h1>
+    <p class="lead">
+      Únete al Canal Oficial de WhatsApp de la Parroquia Nuestra Señora de la Medalla Milagrosa
+      para recibir avisos, horarios de eucaristías, celebraciones y mensajes de fe al instante.
+    </p>
+
+    <div class="chips">
+      <span class="chip">Avisos parroquiales</span>
+      <span class="chip">Horarios y fiestas</span>
+      <span class="chip">Comunidad Mosquera</span>
+    </div>
+
+    <section class="cta-box">
+      <a
+        id="waLink"
+        class="cta-btn"
+        href="https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Vincularme al Canal de WhatsApp
+      </a>
+    </section>
+  </main>
+
+  <button class="config-toggle" id="toggleConfig" type="button">Ajustar</button>
+
+  <aside class="config-panel" id="configPanel" aria-label="Opciones de configuración">
+    <h2>Ajustes en vivo</h2>
+
+    <div class="field">
+      <label for="sizeRange">Tamaño del logo: <span id="sizeVal">170px</span></label>
+      <input id="sizeRange" type="range" min="90" max="320" value="170" />
+    </div>
+
+    <div class="field">
+      <label for="motionRange">Movimiento al ratón: <span id="motionVal">18px</span></label>
+      <input id="motionRange" type="range" min="0" max="45" value="18" />
+    </div>
+
+    <div class="field">
+      <label for="accentPicker">Color principal</label>
+      <input id="accentPicker" type="color" value="#1565c0" />
+    </div>
+
+    <div class="field">
+      <label for="waInput">Enlace de WhatsApp</label>
+      <input id="waInput" type="text" value="https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y" />
+    </div>
+
+    <div class="panel-actions">
+      <button type="button" id="copyHtmlBtn" class="primary">Copiar HTML</button>
+      <button type="button" id="downloadHtmlBtn">Descargar .html</button>
+    </div>
+    <div class="status-msg" id="statusMsg"></div>
+  </aside>
+
+  <script>
+    const root = document.documentElement;
+    const logoWrap = document.getElementById('logoWrap');
+    const halo = document.getElementById('halo');
+    const toggleConfig = document.getElementById('toggleConfig');
+    const configPanel = document.getElementById('configPanel');
+    const sizeRange = document.getElementById('sizeRange');
+    const sizeVal = document.getElementById('sizeVal');
+    const motionRange = document.getElementById('motionRange');
+    const motionVal = document.getElementById('motionVal');
+    const accentPicker = document.getElementById('accentPicker');
+    const waInput = document.getElementById('waInput');
+    const waLink = document.getElementById('waLink');
+    const copyHtmlBtn = document.getElementById('copyHtmlBtn');
+    const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    let motionStrength = 18;
+
+    window.addEventListener('pointermove', (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      logoWrap.style.setProperty('--mx', `${(nx * motionStrength).toFixed(1)}px`);
+      logoWrap.style.setProperty('--my', `${(ny * motionStrength).toFixed(1)}px`);
+      halo.style.left = `${e.clientX}px`;
+      halo.style.top = `${e.clientY}px`;
+    });
+
+    toggleConfig.addEventListener('click', () => {
+      configPanel.classList.toggle('open');
+    });
+
+    sizeRange.addEventListener('input', () => {
+      const px = `${sizeRange.value}px`;
+      root.style.setProperty('--logo-size', px);
+      sizeVal.textContent = px;
+    });
+
+    motionRange.addEventListener('input', () => {
+      motionStrength = Number(motionRange.value);
+      motionVal.textContent = `${motionStrength}px`;
+    });
+
+    accentPicker.addEventListener('input', () => {
+      root.style.setProperty('--accent', accentPicker.value);
+    });
+
+    waInput.addEventListener('input', () => {
+      const url = waInput.value.trim();
+      if (url) waLink.href = url;
+    });
+
+    function buildExportHtml() {
+      const currentSize = sizeRange.value;
+      const currentMotion = motionStrength;
+      const currentAccent = accentPicker.value;
+      const currentWa = waInput.value.trim() || 'https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y';
+
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('#configPanel')?.remove();
+      clone.querySelector('#toggleConfig')?.remove();
+      const clonedWa = clone.querySelector('#waLink');
+      if (clonedWa) clonedWa.href = currentWa;
+
+      const styleTag = clone.querySelector('style');
+      if (styleTag) {
+        styleTag.textContent = styleTag.textContent
+          .replace('--logo-size: 170px;', `--logo-size: ${currentSize}px;`)
+          .replace('--accent: #1565c0;', `--accent: ${currentAccent};`);
+      }
+      const scriptTag = clone.querySelector('script');
+      if (scriptTag) {
+        scriptTag.textContent = scriptTag.textContent.replace(
+          'let motionStrength = 18;',
+          `let motionStrength = ${currentMotion};`
+        );
+      }
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    copyHtmlBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildExportHtml());
+        statusMsg.textContent = 'HTML copiado (sin panel de ajustes).';
+      } catch {
+        statusMsg.textContent = 'No se pudo copiar; usa Descargar .html.';
+      }
+    });
+
+    downloadHtmlBtn.addEventListener('click', () => {
+      const blob = new Blob([buildExportHtml()], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      statusMsg.textContent = 'Descargado index.html listo para GitHub.';
+    });
+  </script>
+</body>
+</html>
