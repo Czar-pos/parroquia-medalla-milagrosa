@@ -6,35 +6,34 @@
   <title>Parroquia Nuestra Señora de la Medalla Milagrosa — Mosquera</title>
   <style>
     :root {
-      --logo-size: 165px;
-      --accent: #1565c0;
-      --accent-dark: #0d47a1;
-      --gold: #d4af37;
-      --bg-1: #eef5fc;
-      --bg-2: #dbeafe;
-      --text: #162436;
-      --whatsapp: #16a34a;
-      --whatsapp-dark: #15803d;
+      --azul-oscuro: #0b3c78;
+      --azul: #1565c0;
+      --azul-claro: #4fa3e3;
+      --dorado: #d4a017;
+      --fondo: #f3f8fd;
+      --superficie: rgba(255, 255, 255, 0.92);
+      --texto: #142233;
+      --muted: #4b5d73;
+      --wa: #16a34a;
+      --wa-oscuro: #15803d;
+      --borde: rgba(21, 101, 192, 0.16);
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      color: var(--text);
-      min-height: 100vh;
-      background: radial-gradient(circle at 20% 15%, var(--bg-2), var(--bg-1) 65%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texto);
+      background: linear-gradient(180deg, #eef6fd 0%, #f7fafe 45%, #e8f1fb 100%);
       overflow-x: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 18px 48px;
-      perspective: 1100px;
+      padding-bottom: 96px; /* Espacio para la barra fija de WhatsApp */
     }
 
-    /* Capa de partículas interactivas */
-    #particles {
+    /* Fondo interactivo con movimiento suave */
+    #bgCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -43,60 +42,59 @@
       z-index: 0;
     }
 
-    /* Halo luminoso que sigue el cursor */
     .halo {
       position: fixed;
-      width: 480px;
-      height: 480px;
+      width: 460px;
+      height: 460px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(21,101,192,0.18), rgba(212,175,55,0.08) 45%, transparent 72%);
-      pointer-events: none;
+      background: radial-gradient(circle, rgba(21, 101, 192, 0.16), rgba(212, 160, 23, 0.06) 45%, transparent 72%);
       transform: translate(-50%, -50%);
       left: 50%;
-      top: 35%;
-      transition: left 0.14s ease-out, top 0.14s ease-out;
+      top: 30%;
+      pointer-events: none;
       z-index: 0;
+      transition: left 0.22s ease-out, top 0.22s ease-out;
     }
 
-    .card {
+    .contenedor {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 720px;
-      background: rgba(255, 255, 255, 0.92);
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    /* Portada principal */
+    .hero {
+      background: var(--superficie);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(21, 101, 192, 0.18);
+      border: 1px solid var(--borde);
       border-radius: 30px;
-      padding: 36px 26px 32px;
-      box-shadow: 0 24px 60px rgba(13, 71, 161, 0.16);
+      padding: 40px 26px 34px;
       text-align: center;
+      box-shadow: 0 22px 55px rgba(11, 60, 120, 0.11);
       transform-style: preserve-3d;
-      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 0.14s ease-out, box-shadow 0.25s ease;
+      transition: transform 0.2s ease-out;
     }
 
-    .card:hover {
-      box-shadow: 0 30px 72px rgba(13, 71, 161, 0.22);
-    }
-
-    /* Medallón oficial con parallax */
-    .logo-wrap {
+    .logo-marco {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 12px;
       border-radius: 999px;
       background: #ffffff;
-      border: 2px solid rgba(212, 175, 55, 0.35);
-      box-shadow: 0 14px 32px rgba(13, 71, 161, 0.16);
-      transform: translate3d(var(--mx, 0px), var(--my, 0px), 36px);
-      transition: transform 0.12s ease-out;
+      border: 2px solid rgba(21, 101, 192, 0.16);
+      box-shadow: 0 14px 34px rgba(11, 60, 120, 0.14);
+      transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0);
+      transition: transform 0.14s ease-out;
       will-change: transform;
     }
 
-    .logo-wrap img {
-      width: var(--logo-size);
-      max-width: 70vw;
+    .logo-marco img {
+      width: clamp(135px, 22vw, 195px);
+      max-width: 72vw;
       height: auto;
       object-fit: contain;
       display: block;
@@ -106,235 +104,348 @@
     .badge {
       display: inline-block;
       margin-top: 18px;
-      padding: 5px 14px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent-dark);
+      color: var(--azul-oscuro);
       background: rgba(21, 101, 192, 0.1);
+      border: 1px solid rgba(21, 101, 192, 0.2);
     }
 
     h1 {
-      margin: 12px 0 10px;
-      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
-      color: var(--accent-dark);
+      margin: 14px 0 10px;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--azul-oscuro);
       line-height: 1.18;
-      transform: translateZ(20px);
     }
 
-    .lead {
-      margin: 0 auto 20px;
-      max-width: 560px;
-      font-size: 1.04rem;
-      line-height: 1.58;
-      color: #334155;
+    .subtitulo {
+      margin: 0 auto 24px;
+      max-width: 620px;
+      font-size: 1.06rem;
+      line-height: 1.6;
+      color: var(--muted);
     }
 
-    /* Pestañas interactivas */
-    .tabs {
-      display: inline-flex;
+    /* Botones de información */
+    .acciones-info {
+      display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       justify-content: center;
-      padding: 6px;
-      border-radius: 999px;
-      background: rgba(13, 71, 161, 0.07);
       margin-bottom: 18px;
     }
 
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: #334155;
+    .btn-info {
+      appearance: none;
+      border: 1px solid rgba(21, 101, 192, 0.26);
+      background: #ffffff;
+      color: var(--azul-oscuro);
+      padding: 11px 16px;
+      border-radius: 999px;
       font-weight: 700;
-      font-size: 0.92rem;
-      padding: 9px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(21, 101, 192, 0.28);
-    }
-
-    .panel {
-      display: none;
-      text-align: left;
-      background: #f8fbff;
-      border: 1px solid rgba(21, 101, 192, 0.14);
-      border-radius: 20px;
-      padding: 18px 20px;
-      margin-bottom: 20px;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .panel.active { display: block; }
-    .panel h2 { margin: 0 0 8px; font-size: 1.08rem; color: var(--accent-dark); }
-    .panel p, .panel li { margin: 0 0 6px; color: #334155; line-height: 1.5; }
-    .panel ul { margin: 6px 0 0; padding-left: 18px; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Chips interactivos */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
-
-    .chip {
-      background: rgba(21, 101, 192, 0.08);
-      color: var(--accent-dark);
-      border: 1px solid rgba(21, 101, 192, 0.2);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: transform 0.18s ease, background 0.18s ease;
-      cursor: default;
-    }
-
-    .chip:hover {
-      transform: translateY(-3px) scale(1.04);
-      background: rgba(21, 101, 192, 0.16);
-    }
-
-    /* Cierre llamativo hacia WhatsApp */
-    .cta-box {
-      padding: 24px 20px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, rgba(22,163,74,0.12), rgba(21,101,192,0.1));
-      border: 1px solid rgba(22,163,74,0.28);
-      transform: translateZ(24px);
-    }
-
-    .cta-title {
-      margin: 0 0 6px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .cta-sub {
-      margin: 0 0 16px;
       font-size: 0.94rem;
-      color: #475569;
-    }
-
-    .cta-btn {
-      position: relative;
+      cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(11, 60, 120, 0.07);
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-info:hover,
+    .btn-info.activo {
+      transform: translateY(-2px);
+      background: var(--azul);
+      color: #ffffff;
+      border-color: var(--azul);
+    }
+
+    .scroll-pista {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      animation: flotar 2.4s ease-in-out infinite;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* Secciones inferiores al hacer scroll */
+    .seccion {
+      margin-top: 26px;
+      background: var(--superficie);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--borde);
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: 0 16px 40px rgba(11, 60, 120, 0.08);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .seccion.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .seccion h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      color: var(--azul-oscuro);
+    }
+
+    .seccion p.desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Panel informativo dinámico */
+    .panel-dinamico {
+      background: linear-gradient(135deg, rgba(21, 101, 192, 0.07), rgba(212, 160, 23, 0.08));
+      border: 1px solid rgba(21, 101, 192, 0.18);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: left;
+    }
+
+    .panel-dinamico h3 {
+      margin: 0 0 8px;
+      color: var(--azul-oscuro);
+      font-size: 1.12rem;
+    }
+
+    .panel-dinamico ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--texto);
+      line-height: 1.65;
+    }
+
+    .grid-tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .tarjeta {
+      background: #ffffff;
+      border: 1px solid rgba(21, 101, 192, 0.14);
+      border-radius: 18px;
+      padding: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(11, 60, 120, 0.12);
+    }
+
+    .tarjeta strong {
+      display: block;
+      color: var(--azul-oscuro);
+      margin-bottom: 6px;
+      font-size: 1.03rem;
+    }
+
+    .tarjeta span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .enlace-mini {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--azul);
       text-decoration: none;
-      background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.08rem;
-      padding: 16px 30px;
+    }
+
+    .enlace-mini:hover { text-decoration: underline; }
+
+    /* Bloque de cierre antes de la barra fija */
+    .cierre-canal {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.1), rgba(21, 101, 192, 0.1));
+      border-color: rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-wa-grande {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
       border-radius: 999px;
-      box-shadow: 0 14px 30px rgba(21, 128, 61, 0.32);
+      background: linear-gradient(135deg, var(--wa), var(--wa-oscuro));
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 14px 30px rgba(21, 128, 61, 0.3);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
-      overflow: hidden;
     }
 
-    .cta-btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
-      animation: sheen 3.2s infinite;
+    .btn-wa-grande:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 36px rgba(21, 128, 61, 0.38);
     }
 
-    @keyframes sheen {
-      0%, 65% { left: -120%; }
-      100% { left: 160%; }
+    /* Vínculo de WhatsApp SIEMPRE fijo en la parte inferior */
+    .barra-wa-fija {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(11, 36, 68, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 -10px 30px rgba(7, 24, 46, 0.25);
     }
 
-    .cta-btn:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 18px 36px rgba(21, 128, 61, 0.42);
+    .barra-wa-contenido {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .card, .logo-wrap, .halo, .cta-btn::after { transition: none; animation: none; }
+    .barra-wa-texto {
+      color: #ffffff;
+      font-size: 0.92rem;
+      line-height: 1.25;
+    }
+
+    .barra-wa-texto small {
+      display: block;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+    }
+
+    .barra-wa-btn {
+      flex-shrink: 0;
+      text-decoration: none;
+      background: linear-gradient(135deg, #22c55e, var(--wa-oscuro));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 11px 20px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.45);
+      transition: transform 0.15s ease;
+    }
+
+    .barra-wa-btn:hover { transform: scale(1.03); }
+
+    @media (max-width: 540px) {
+      .barra-wa-texto small { display: none; }
+      .barra-wa-btn { padding: 11px 16px; font-size: 0.88rem; }
     }
   </style>
 </head>
 <body>
-  <canvas id="particles"></canvas>
-  <div class="halo" id="halo"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="halo" id="halo" aria-hidden="true"></div>
 
-  <main class="card" id="card">
-    <div class="logo-wrap" id="logoWrap">
-      <img
-        src="1000265096.jpg"
-        alt="Logo oficial Parroquia Nuestra Señora de la Medalla Milagrosa — Mosquera"
-      />
-    </div>
+  <main class="contenedor">
+    <!-- Portada interactiva -->
+    <section class="hero" id="hero">
+      <div class="logo-marco" id="logoMarco">
+        <img
+          src="1000265096.jpg"
+          alt="Logo oficial Parroquia Nuestra Señora de la Medalla Milagrosa — Mosquera"
+        />
+      </div>
 
-    <div class="badge">Canal Oficial Parroquial • Mosquera</div>
-    <h1>Con Cristo, salgamos a sembrar</h1>
-    <p class="lead">
-      Vive de cerca la vida de nuestra comunidad. Vinculándote al Canal de WhatsApp recibirás
-      avisos oportunos, celebraciones y mensajes de fe sin saturar tu chat.
-    </p>
-
-    <div class="chips">
-      <span class="chip">Avisos parroquiales</span>
-      <span class="chip">Eucaristías y fiestas</span>
-      <span class="chip">Pastoral y servicio</span>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="Información de la parroquia">
-      <button class="tab-btn active" data-tab="tab-bienvenida" role="tab" aria-selected="true">Bienvenida</button>
-      <button class="tab-btn" data-tab="tab-avisos" role="tab" aria-selected="false">¿Qué recibirás?</button>
-      <button class="tab-btn" data-tab="tab-pasos" role="tab" aria-selected="false">Cómo vincularme</button>
-    </div>
-
-    <section class="panel active" id="tab-bienvenida" role="tabpanel">
-      <h2>Una comunidad siempre cerca</h2>
-      <p>
-        Nuestra parroquia quiere acompañar a cada familia de Mosquera con información clara,
-        oportuna y cercana. Este canal es el puente directo para estar al día.
+      <div class="badge">Parroquia Nuestra Señora de la Medalla Milagrosa · Mosquera</div>
+      <h1>Con Cristo, salgamos a sembrar</h1>
+      <p class="subtitulo">
+        Mantente cerca de nuestra comunidad parroquial. Desplázate para conocer avisos,
+        servicios y enlaces informativos, o únete al Canal Oficial de WhatsApp.
       </p>
+
+      <!-- Botones con vínculos e información interactiva -->
+      <div class="acciones-info" role="tablist" aria-label="Información parroquial">
+        <button class="btn-info activo" type="button" data-tab="canal">Canal de información</button>
+        <button class="btn-info" type="button" data-tab="horarios">Celebraciones y avisos</button>
+        <button class="btn-info" type="button" data-tab="pastorales">Vida comunitaria</button>
+        <a class="btn-info" href="#enlaces-utiles">Vínculos útiles</a>
+      </div>
+
+      <div class="panel-dinamico" id="panelDinamico">
+        <h3>¿Qué recibirás en el Canal de WhatsApp?</h3>
+        <ul>
+          <li>Avisos oficiales de la parroquia, novenas, fiestas patronales y retiro.</li>
+          <li>Recordatorios oportunos para participar en familia.</li>
+          <li>Comunicación directa y ordenada sin saturar los grupos.</li>
+        </ul>
+      </div>
+
+      <a class="scroll-pista" href="#enlaces-utiles">↓ Desliza para ver más información</a>
     </section>
 
-    <section class="panel" id="tab-avisos" role="tabpanel">
-      <h2>Información clave en tu celular</h2>
-      <ul>
-        <li>Horarios de eucaristías, confesiones y celebraciones especiales.</li>
-        <li>Convocatorias de pastorales, retiros y actividades comunitarias.</li>
-        <li>Recordatorios de fiestas patronales y avisos urgentes de la parroquia.</li>
-      </ul>
+    <!-- Sección inferior al hacer desplazamiento -->
+    <section class="seccion" id="enlaces-utiles">
+      <h2>Vínculos de información parroquial</h2>
+      <p class="desc">
+        Accede rápidamente a los apartados de esta página o comparte el canal con otros feligreses.
+      </p>
+
+      <div class="grid-tarjetas">
+        <article class="tarjeta">
+          <strong>Canal Oficial de WhatsApp</strong>
+          <span>Recibe circulares, horarios especiales y convocatorias de la parroquia.</span>
+          <a
+            class="enlace-mini"
+            href="https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir canal →
+          </a>
+        </article>
+
+        <article class="tarjeta">
+          <strong>Compartir invitación</strong>
+          <span>Copia el enlace de este portal para enviarlo por mensaje o redes.</span>
+          <a class="enlace-mini" href="#copiar-enlace" id="copiarEnlaceBtn">
+            Copiar enlace de la página →
+          </a>
+        </article>
+
+        <article class="tarjeta">
+          <strong>Participación en familia</strong>
+          <span>Invita a vecinos, jóvenes y adultos mayores a mantenerse informados.</span>
+          <a class="enlace-mini" href="#cierre-canal">
+            Ir a la invitación →
+          </a>
+        </article>
+      </div>
     </section>
 
-    <section class="panel" id="tab-pasos" role="tabpanel">
-      <h2>En un toque quedas conectado</h2>
-      <ul>
-        <li>Haz clic en el botón verde de abajo para abrir WhatsApp.</li>
-        <li>Pulsa <strong>Seguir</strong> y activa la campanita si deseas notificaciones.</li>
-      </ul>
-    </section>
-
-    <section class="cta-box">
-      <p class="cta-title">Únete ahora a nuestra comunidad en WhatsApp</p>
-      <p class="cta-sub">Toca el botón para abrir el Canal Oficial de la Parroquia.</p>
+    <section class="seccion cierre-canal" id="cierre-canal">
+      <h2>Vinculémonos como comunidad</h2>
+      <p class="desc">
+        Un solo clic te lleva al Canal de WhatsApp de la Parroquia Nuestra Señora de la Medalla Milagrosa.
+      </p>
       <a
-        class="cta-btn"
+        class="btn-wa-grande"
         href="https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y"
         target="_blank"
         rel="noopener noreferrer"
@@ -344,103 +455,171 @@
     </section>
   </main>
 
+  <!-- Vínculo de WhatsApp siempre fijo en la parte inferior -->
+  <footer class="barra-wa-fija" aria-label="Acceso fijo al Canal de WhatsApp">
+    <div class="barra-wa-contenido">
+      <div class="barra-wa-texto">
+        <strong>Canal Oficial · Medalla Milagrosa</strong>
+        <small>Recibe información y avisos de la parroquia</small>
+      </div>
+      <a
+        class="barra-wa-btn"
+        href="https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Unirme en WhatsApp
+      </a>
+    </div>
+  </footer>
+
   <script>
-    const card = document.getElementById('card');
-    const logoWrap = document.getElementById('logoWrap');
+    // 1. Movimiento suave de fondo (canvas con partículas reactivas al puntero)
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
     const halo = document.getElementById('halo');
+    const logoMarco = document.getElementById('logoMarco');
+    const hero = document.getElementById('hero');
 
-    let targetRx = 0, targetRy = 0, curRx = 0, curRy = 0;
-    let targetMx = 0, targetMy = 0, curMx = 0, curMy = 0;
-    let pointerX = window.innerWidth * 0.5;
-    let pointerY = window.innerHeight * 0.35;
+    let w = 0, h = 0;
+    const puntero = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.35 };
+    const particulas = [];
 
-    function onMove(x, y) {
-      const nx = (x / window.innerWidth - 0.5) * 2;
-      const ny = (y / window.innerHeight - 0.5) * 2;
-      targetRy = nx * 8;
-      targetRx = -ny * 7;
-      targetMx = nx * 24;
-      targetMy = ny * 20;
-      pointerX = x;
-      pointerY = y;
-      halo.style.left = `${x}px`;
-      halo.style.top = `${y}px`;
+    function redimensionar() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    redimensionar();
+    window.addEventListener('resize', redimensionar);
+
+    for (let i = 0; i < 36; i++) {
+      particulas.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.8 + Math.random() * 3.2,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        alpha: 0.18 + Math.random() * 0.35
+      });
     }
 
-    window.addEventListener('pointermove', (e) => onMove(e.clientX, e.clientY));
-    window.addEventListener('pointerleave', () => {
-      targetRx = 0; targetRy = 0; targetMx = 0; targetMy = 0;
+    function animarFondo() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of particulas) {
+        const dx = puntero.x - p.x;
+        const dy = puntero.y - p.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        if (dist < 170) {
+          p.x -= (dx / dist) * 0.45;
+          p.y -= (dy / dist) * 0.45;
+        }
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = w;
+        if (p.x > w) p.x = 0;
+        if (p.y < 0) p.y = h;
+        if (p.y > h) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(21, 101, 192, ${p.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animarFondo);
+    }
+    animarFondo();
+
+    // 2. Respuesta al ratón / toque en halo, logo e inclinación sutil
+    window.addEventListener('pointermove', (e) => {
+      puntero.x = e.clientX;
+      puntero.y = e.clientY;
+      halo.style.left = `${e.clientX}px`;
+      halo.style.top = `${e.clientY}px`;
+
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      logoMarco.style.setProperty('--lx', `${(nx * 14).toFixed(1)}px`);
+      logoMarco.style.setProperty('--ly', `${(ny * 14).toFixed(1)}px`);
+
+      if (window.innerWidth > 768) {
+        hero.style.transform = `perspective(1000px) rotateY(${(nx * 2.2).toFixed(2)}deg) rotateX(${(-ny * 2.2).toFixed(2)}deg)`;
+      }
     });
 
-    // Pestañas interactivas
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const panels = document.querySelectorAll('.panel');
-    tabBtns.forEach((btn) => {
+    window.addEventListener('pointerleave', () => {
+      logoMarco.style.setProperty('--lx', '0px');
+      logoMarco.style.setProperty('--ly', '0px');
+      hero.style.transform = 'none';
+    });
+
+    // 3. Aparición de secciones inferiores al hacer desplazamiento
+    const secciones = document.querySelectorAll('.seccion');
+    const observador = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    secciones.forEach((sec) => observador.observe(sec));
+
+    // 4. Pestañas interactivas de información
+    const contenidos = {
+      canal: {
+        titulo: '¿Qué recibirás en el Canal de WhatsApp?',
+        items: [
+          'Avisos oficiales de la parroquia, novenas, fiestas patronales y retiros.',
+          'Recordatorios oportunos para participar en familia.',
+          'Comunicación directa y ordenada sin saturar los grupos.'
+        ]
+      },
+      horarios: {
+        titulo: 'Celebraciones y avisos comunitarios',
+        items: [
+          'Actualiza este bloque desde GitHub cuando cambien horarios de eucaristías o confesiones.',
+          'Publica anuncios especiales de solemnidades, bendiciones y campañas.',
+          'Mantén siempre activa la barra inferior para vincular a nuevos fieles.'
+        ]
+      },
+      pastorales: {
+        titulo: 'Vida comunitaria y servicio',
+        items: [
+          'Espacios para catequesis, pastoral familiar, jóvenes y servicio social.',
+          'Comparte esta página en carteleras digitales o invitaciones parroquiales.',
+          'El código QR apunta a esta URL y no necesita cambiarse al editar el texto.'
+        ]
+      }
+    };
+
+    const panel = document.getElementById('panelDinamico');
+    const botonesTab = document.querySelectorAll('.btn-info[data-tab]');
+    botonesTab.forEach((btn) => {
       btn.addEventListener('click', () => {
-        tabBtns.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-        panels.forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        document.getElementById(btn.dataset.tab)?.classList.add('active');
+        botonesTab.forEach((b) => b.classList.remove('activo'));
+        btn.classList.add('activo');
+        const data = contenidos[btn.dataset.tab];
+        panel.innerHTML = `
+          <h3>${data.titulo}</h3>
+          <ul>${data.items.map((item) => `<li>${item}</li>`).join('')}</ul>
+        `;
       });
     });
 
-    // Partículas reactivas suaves
-    const canvas = document.getElementById('particles');
-    const ctx = canvas.getContext('2d');
-    let dots = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 26000));
-      dots = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: 1.5 + Math.random() * 2.6,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        alpha: 0.2 + Math.random() * 0.45
-      }));
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    function animate() {
-      curRx += (targetRx - curRx) * 0.1;
-      curRy += (targetRy - curRy) * 0.1;
-      curMx += (targetMx - curMx) * 0.12;
-      curMy += (targetMy - curMy) * 0.12;
-
-      card.style.setProperty('--rx', `${curRx.toFixed(2)}deg`);
-      card.style.setProperty('--ry', `${curRy.toFixed(2)}deg`);
-      logoWrap.style.setProperty('--mx', `${curMx.toFixed(1)}px`);
-      logoWrap.style.setProperty('--my', `${curMy.toFixed(1)}px`);
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const d of dots) {
-        const dx = pointerX - d.x;
-        const dy = pointerY - d.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 140 && dist > 1) {
-          d.x -= (dx / dist) * 0.6;
-          d.y -= (dy / dist) * 0.6;
-        }
-        d.x += d.vx;
-        d.y += d.vy;
-        if (d.x < 0) d.x = canvas.width;
-        if (d.x > canvas.width) d.x = 0;
-        if (d.y < 0) d.y = canvas.height;
-        if (d.y > canvas.height) d.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(21, 101, 192, ${d.alpha})`;
-        ctx.fill();
+    // 5. Copiar enlace de la página
+    const copiarBtn = document.getElementById('copiarEnlaceBtn');
+    copiarBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copiarBtn.textContent = '¡Enlace copiado! ✓';
+      } catch {
+        copiarBtn.textContent = 'Copia la URL de la barra superior';
       }
-      requestAnimationFrame(animate);
-    }
-    animate();
+      setTimeout(() => {
+        copiarBtn.textContent = 'Copiar enlace de la página →';
+      }, 2500);
+    });
   </script>
 </body>
 </html>
