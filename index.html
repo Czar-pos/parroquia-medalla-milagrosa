@@ -28,7 +28,7 @@
       background: linear-gradient(160deg, var(--fondo-a), var(--fondo-b));
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 92px; /* Espacio para la barra inferior fija */
+      padding-bottom: 96px; /* Espacio para la barra inferior fija */
     }
 
     /* Fondo interactivo suave */
@@ -67,9 +67,9 @@
     .contenedor {
       position: relative;
       z-index: 1;
-      max-width: 920px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 36px 20px 24px;
+      padding: 40px 20px 28px;
     }
 
     /* Portada central con logo oficial */
@@ -79,7 +79,7 @@
       backdrop-filter: blur(10px);
       border: 1px solid rgba(13, 71, 161, 0.12);
       border-radius: 30px;
-      padding: 40px 24px 36px;
+      padding: 44px 26px 40px;
       box-shadow: 0 20px 50px rgba(13, 71, 161, 0.1);
     }
 
@@ -96,7 +96,7 @@
     }
 
     .logo-centro img {
-      width: clamp(145px, 26vw, 215px);
+      width: clamp(150px, 28vw, 220px);
       max-width: 72vw;
       height: auto;
       object-fit: contain;
@@ -105,119 +105,49 @@
     }
 
     .lema {
-      margin: 22px 0 8px;
-      font-size: clamp(1.5rem, 3.8vw, 2.25rem);
+      margin: 24px 0 12px;
+      font-size: clamp(1.6rem, 4vw, 2.35rem);
       color: var(--azul);
       font-weight: 800;
       letter-spacing: -0.01em;
     }
 
     .sublema {
-      margin: 0 auto 24px;
-      max-width: 620px;
-      font-size: 1.06rem;
-      line-height: 1.6;
-      color: var(--suave);
-    }
-
-    /* Botones de información rápida */
-    .accesos {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .btn-info {
-      appearance: none;
-      border: 1px solid rgba(13, 71, 161, 0.22);
-      background: #ffffff;
-      color: var(--azul);
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-info:hover,
-    .btn-info.activo {
-      background: var(--azul);
-      color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(13, 71, 161, 0.2);
-    }
-
-    /* Panel informativo dinámico */
-    .ficha-activa {
-      margin-top: 22px;
-      background: #ffffff;
-      border-left: 5px solid var(--dorado);
-      border-radius: 20px;
-      padding: 22px 24px;
-      box-shadow: 0 14px 32px rgba(13, 71, 161, 0.08);
-      text-align: left;
-    }
-
-    .ficha-activa h2 {
-      margin: 0 0 8px;
-      font-size: 1.25rem;
-      color: var(--azul);
-    }
-
-    .ficha-activa p {
-      margin: 0;
-      color: var(--suave);
-      line-height: 1.6;
-    }
-
-    /* Secciones inferiores al desplazar */
-    .secciones {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .bloque {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(13, 71, 161, 0.12);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 12px 28px rgba(13, 71, 161, 0.07);
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-
-    .bloque.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .bloque h3 {
-      margin: 0 0 10px;
-      font-size: 1.15rem;
-      color: var(--azul);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .bloque ul {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--suave);
+      margin: 0 auto 28px;
+      max-width: 580px;
+      font-size: 1.08rem;
       line-height: 1.65;
+      color: var(--suave);
     }
 
+    .cta-principal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--verde), var(--verde-oscuro));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 16px 32px;
+      border-radius: 999px;
+      box-shadow: 0 14px 28px rgba(21, 128, 61, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-principal:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 34px rgba(21, 128, 61, 0.38);
+    }
+
+    /* Bloque inferior de bienvenida con efecto al desplazar */
     .llamado-comunidad {
       margin-top: 28px;
       background: linear-gradient(135deg, rgba(13, 71, 161, 0.95), rgba(25, 118, 210, 0.92));
       color: #ffffff;
       border-radius: 24px;
-      padding: 28px 24px;
+      padding: 32px 26px;
       text-align: center;
       box-shadow: 0 18px 36px rgba(13, 71, 161, 0.22);
       opacity: 0;
@@ -231,20 +161,20 @@
     }
 
     .llamado-comunidad h2 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: clamp(1.3rem, 3vw, 1.75rem);
     }
 
     .llamado-comunidad p {
       margin: 0 auto;
-      max-width: 600px;
-      line-height: 1.6;
+      max-width: 560px;
+      line-height: 1.65;
       color: rgba(255, 255, 255, 0.92);
     }
 
-    /* Identificación parroquial al final del documento */
+    /* Identificación parroquial al final */
     .pie-parroquial {
-      margin-top: 26px;
+      margin-top: 28px;
       text-align: center;
       color: var(--suave);
       font-size: 0.95rem;
@@ -303,7 +233,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .halo, .luz-dorada, .logo-centro, .bloque, .llamado-comunidad {
+      .halo, .luz-dorada, .logo-centro, .llamado-comunidad {
         transition: none;
         opacity: 1;
         transform: none;
@@ -328,60 +258,25 @@
 
       <h1 class="lema">Con Cristo, salgamos a sembrar</h1>
       <p class="sublema">
-        Bienvenidos a nuestra comunidad parroquial. Descubre las celebraciones, novenas,
-        pastorales y encuentros que fortalecen nuestra fe cada semana.
+        Únete al Canal Oficial de WhatsApp de nuestra comunidad parroquial y recibe al instante
+        avisos, celebraciones, horarios y mensajes de fe directamente en tu celular.
       </p>
 
-      <div class="accesos" role="tablist" aria-label="Información de la parroquia">
-        <button class="btn-info activo" type="button" data-ficha="misas">Misas y horarios</button>
-        <button class="btn-info" type="button" data-ficha="pastorales">Pastorales</button>
-        <button class="btn-info" type="button" data-ficha="novenas">Novenas y oración</button>
-        <button class="btn-info" type="button" data-ficha="eventos">Eventos y lugares</button>
-      </div>
-
-      <article class="ficha-activa" id="fichaActiva" aria-live="polite">
-        <h2 id="fichaTitulo">Misas y horarios</h2>
-        <p id="fichaTexto">
-          Celebramos la Eucaristía como centro de nuestra vida parroquial. Consulta en el canal
-          oficial los horarios dominicales, entre semana, confesiones y transmisiones especiales.
-        </p>
-      </article>
-    </section>
-
-    <section class="secciones" aria-label="Vida parroquial">
-      <article class="bloque">
-        <h3>Misas y lugares</h3>
-        <ul>
-          <li>Eucaristías dominicales y diarias en el templo parroquial.</li>
-          <li>Espacios de adoración eucarística y reconciliación.</li>
-          <li>Avisos de capillas y sectores atendidos en Mosquera.</li>
-        </ul>
-      </article>
-
-      <article class="bloque">
-        <h3>Pastorales</h3>
-        <ul>
-          <li>Pastoral Familiar, Infantil y Juvenil.</li>
-          <li>Catequesis de iniciación cristiana y sacramentos.</li>
-          <li>Pastoral Social y servicio fraterno a quienes más lo necesitan.</li>
-        </ul>
-      </article>
-
-      <article class="bloque">
-        <h3>Novenas y eventos</h3>
-        <ul>
-          <li>Novenas comunitarias, vigilias y fiestas patronales.</li>
-          <li>Encuentros de formación, retiros y jornadas misioneras.</li>
-          <li>Recordatorios oportunos para no perderte ninguna celebración.</li>
-        </ul>
-      </article>
+      <a
+        class="cta-principal"
+        href="https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Vincularme al Canal de WhatsApp
+      </a>
     </section>
 
     <section class="llamado-comunidad">
-      <h2>Haz parte viva de la parroquia</h2>
+      <h2>Mantente conectado con tu parroquia</h2>
       <p>
-        La fe se comparte y se crece en comunidad. Vincúlate a nuestro Canal de WhatsApp para
-        recibir invitaciones, horarios actualizados y palabras de esperanza directamente en tu teléfono.
+        Al seguir nuestro canal podrás enterarte oportunamente de la vida parroquial y caminar
+        unidos en comunidad. Es gratuito, rápido y privado.
       </p>
     </section>
 
@@ -392,7 +287,7 @@
   </main>
 
   <div class="barra-whatsapp" role="region" aria-label="Acceso directo al Canal de WhatsApp">
-    <span class="barra-texto">Recibe avisos, misas y novenas al instante:</span>
+    <span class="barra-texto">Canal oficial de la parroquia:</span>
     <a
       class="btn-whatsapp"
       href="https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y"
@@ -404,40 +299,6 @@
   </div>
 
   <script>
-    const fichas = {
-      misas: {
-        titulo: 'Misas y horarios',
-        texto: 'Celebramos la Eucaristía como centro de nuestra vida parroquial. En el Canal de WhatsApp compartimos horarios ordinarios, celebraciones especiales, confesiones y cambios de última hora.'
-      },
-      pastorales: {
-        titulo: 'Pastorales parroquiales',
-        texto: 'Cada bautizado tiene un lugar para servir: familia, niños, jóvenes, liturgia, enfermos y caridad. Acércate al despacho o escríbenos por el canal para conocer cómo sumarte.'
-      },
-      novenas: {
-        titulo: 'Novenas y vida de oración',
-        texto: 'Acompañamos los tiempos litúrgicos, las novenas de nuestra Madre de la Medalla Milagrosa y las intenciones de la comunidad con horarios claros y guías de oración.'
-      },
-      eventos: {
-        titulo: 'Eventos y lugares de encuentro',
-        texto: 'Conoce las convocatorias en el templo parroquial, salones comunitarios y sectores de Mosquera: asambleas, campañas solidarias, fiestas patronales y salidas misioneras.'
-      }
-    };
-
-    const botones = document.querySelectorAll('.btn-info');
-    const tituloEl = document.getElementById('fichaTitulo');
-    const textoEl = document.getElementById('fichaTexto');
-
-    botones.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const clave = btn.dataset.ficha;
-        if (!fichas[clave]) return;
-        botones.forEach((b) => b.classList.remove('activo'));
-        btn.classList.add('activo');
-        tituloEl.textContent = fichas[clave].titulo;
-        textoEl.textContent = fichas[clave].texto;
-      });
-    });
-
     const halo = document.getElementById('halo');
     const luzDorada = document.getElementById('luzDorada');
     const logoCentro = document.getElementById('logoCentro');
@@ -453,7 +314,7 @@
       logoCentro.style.setProperty('--ly', `${(ny * 8).toFixed(1)}px`);
     }, { passive: true });
 
-    const observados = document.querySelectorAll('.bloque, .llamado-comunidad');
+    const observados = document.querySelectorAll('.llamado-comunidad');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
