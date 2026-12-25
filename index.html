@@ -523,4 +523,292 @@
 
     .btn-whatsapp:hover {
       transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px
+      box-shadow: 0 12px 26px rgba(21, 128, 61, 0.38);
+    }
+
+    .icono-wa {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .portada {
+        padding: 34px 20px 32px;
+      }
+      .barra-texto {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .halo, .luz-dorada, .logo-centro, .revelar, .flecha-bajar {
+        transition: none;
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="campo-movimiento" aria-hidden="true">
+    <div class="halo" id="halo"></div>
+    <div class="luz-dorada" id="luzDorada"></div>
+  </div>
+
+  <main class="contenedor">
+    <!-- BLOQUE 1: PORTADA -->
+    <section class="portada">
+      <div class="insignia">
+        ✦ Parroquia Nuestra Señora de la Medalla Milagrosa • Mosquera
+      </div>
+
+      <br />
+
+      <div class="logo-centro" id="logoCentro">
+        <img
+          src="1000265096.jpg"
+          alt="Logo oficial Parroquia Nuestra Señora de la Medalla Milagrosa — Mosquera"
+        />
+      </div>
+
+      <h1 class="lema">Con Cristo, <span>salgamos a sembrar</span></h1>
+      <p class="sublema">
+        Te invitamos a unirte al <strong>Canal Oficial de WhatsApp</strong> de nuestra parroquia.
+        Recibe en tu celular los horarios de Eucaristías, avisos pastorales, celebraciones
+        y mensajes de fe para caminar juntos como comunidad.
+      </p>
+
+      <div class="acciones-hero">
+        <a
+          class="cta-principal"
+          href="https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="icono-wa" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.88c0 2.1.55 4.14 1.59 5.95L0 24l6.34-1.66a11.84 11.84 0 0 0 5.71 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43Zm-8.47 18.32h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.29c0-5.44 4.43-9.87 9.89-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.45-4.43 9.91-9.86 9.91Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          Vincularme al Canal de WhatsApp
+        </a>
+        <a class="cta-secundario" href="#beneficios">
+          Conocer más
+        </a>
+      </div>
+
+      <div class="indicador-scroll" aria-hidden="true">
+        <span>Desliza para descubrir qué compartimos</span>
+        <span class="flecha-bajar">↓</span>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: QUÉ RECIBIRÁS -->
+    <section class="bloque" id="beneficios">
+      <div class="encabezado-seccion revelar">
+        <span class="etiqueta-dorada">Vida parroquial en tu celular</span>
+        <h2>¿Qué encontrarás en nuestro canal?</h2>
+        <p>
+          Un espacio oficial pensado para mantenerte cerca de la parroquia y al día con todo lo que vivimos como Iglesia.
+        </p>
+      </div>
+
+      <div class="grid-tarjetas">
+        <article class="tarjeta revelar retraso-1">
+          <div class="icono-circulo" aria-hidden="true">⛪</div>
+          <h3>Horarios y celebraciones</h3>
+          <p>Eucaristías, fiestas patronales, novenas, Semana Santa, Adviento y celebraciones especiales.</p>
+        </article>
+
+        <article class="tarjeta revelar retraso-2">
+          <div class="icono-circulo" aria-hidden="true">📣</div>
+          <h3>Avisos parroquiales</h3>
+          <p>Información oportuna sobre despacho parroquial, inscripciones a catequesis y sacramentos.</p>
+        </article>
+
+        <article class="tarjeta revelar retraso-3">
+          <div class="icono-circulo" aria-hidden="true">🕊️</div>
+          <h3>Mensajes de fe</h3>
+          <p>Reflexiones, oraciones y palabras de esperanza para fortalecer tu semana y la de tu familia.</p>
+        </article>
+
+        <article class="tarjeta revelar retraso-4">
+          <div class="icono-circulo" aria-hidden="true">🤝</div>
+          <h3>Comunidad y servicio</h3>
+          <p>Jornadas solidarias, encuentros pastorales y actividades para niños, jóvenes y familias.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3: PRIVACIDAD Y CONFIANZA -->
+    <section class="bloque">
+      <div class="encabezado-seccion revelar">
+        <span class="etiqueta-dorada">Fácil, seguro y sin saturación</span>
+        <h2>Pensado para tu tranquilidad</h2>
+      </div>
+
+      <div class="caja-privacidad revelar">
+        <div class="item-privacidad">
+          <span class="check-dorado" aria-hidden="true">✓</span>
+          <div>
+            <h3>Tu número es privado</h3>
+            <p>Nadie en el canal puede ver tu número de teléfono ni tu foto de perfil.</p>
+          </div>
+        </div>
+
+        <div class="item-privacidad">
+          <span class="check-dorado" aria-hidden="true">✓</span>
+          <div>
+            <h3>Sin cadenas ni saturación</h3>
+            <p>Solo recibirás comunicados oficiales de la parroquia; no es un grupo de chat.</p>
+          </div>
+        </div>
+
+        <div class="item-privacidad">
+          <span class="check-dorado" aria-hidden="true">✓</span>
+          <div>
+            <h3>100% gratuito</h3>
+            <p>Puedes seguir el canal y activar o silenciar las notificaciones cuando desees.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 4: CÓMO UNIRTE EN 3 PASOS -->
+    <section class="bloque">
+      <div class="encabezado-seccion revelar">
+        <span class="etiqueta-dorada">En menos de 10 segundos</span>
+        <h2>¿Cómo vincularte al canal?</h2>
+      </div>
+
+      <div class="grid-pasos">
+        <div class="paso revelar retraso-1">
+          <div class="numero-paso">1</div>
+          <h3>Toca el botón verde</h3>
+          <p>Pulsa en <strong>«Vincularme al Canal de WhatsApp»</strong> desde tu celular o computador.</p>
+        </div>
+
+        <div class="paso revelar retraso-2">
+          <div class="numero-paso">2</div>
+          <h3>Pulsa «Seguir»</h3>
+          <p>Al abrirse WhatsApp, presiona el botón <strong>Seguir</strong> en la parte superior derecha.</p>
+        </div>
+
+        <div class="paso revelar retraso-3">
+          <div class="numero-paso">3</div>
+          <h3>Activa la campanita</h3>
+          <p>Toca el ícono de la campana para recibir al instante los avisos importantes de la parroquia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 5: LLAMADO FINAL -->
+    <section class="bloque">
+      <div class="llamado-comunidad revelar">
+        <span class="cita-fe">«Oh María, sin pecado concebida, ruega por nosotros que recurrimos a Vos»</span>
+        <h2>Caminemos unidos como familia parroquial</h2>
+        <p>
+          Únete hoy mismo y ayúdanos a sembrar esperanza compartiendo esta invitación con tus familiares,
+          amigos y vecinos de Mosquera.
+        </p>
+
+        <div class="acciones-hero">
+          <a
+            class="cta-principal"
+            href="https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Unirme ahora al Canal
+          </a>
+          <button type="button" class="cta-secundario btn-compartir" id="btnCompartir">
+            Compartir invitación
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pie-parroquial revelar">
+      <strong>Parroquia Nuestra Señora de la Medalla Milagrosa</strong>
+      Mosquera, Cundinamarca — «Con Cristo, salgamos a sembrar»
+    </footer>
+  </main>
+
+  <!-- BARRA INFERIOR FIJA -->
+  <div class="barra-whatsapp" role="region" aria-label="Acceso directo al Canal de WhatsApp">
+    <span class="barra-texto">Canal oficial de la parroquia:</span>
+    <a
+      class="btn-whatsapp"
+      href="https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg class="icono-wa" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.88c0 2.1.55 4.14 1.59 5.95L0 24l6.34-1.66a11.84 11.84 0 0 0 5.71 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43Zm-8.47 18.32h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.29c0-5.44 4.43-9.87 9.89-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.45-4.43 9.91-9.86 9.91Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+      </svg>
+      Unirme al Canal de WhatsApp
+    </a>
+  </div>
+
+  <script>
+    // Efecto interactivo suave en el fondo y el logo
+    const halo = document.getElementById('halo');
+    const luzDorada = document.getElementById('luzDorada');
+    const logoCentro = document.getElementById('logoCentro');
+
+    window.addEventListener('pointermove', (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      halo.style.left = `${e.clientX}px`;
+      halo.style.top = `${e.clientY}px`;
+      luzDorada.style.setProperty('--px', `${(-nx * 24).toFixed(1)}px`);
+      luzDorada.style.setProperty('--py', `${(-ny * 18).toFixed(1)}px`);
+      logoCentro.style.setProperty('--lx', `${(nx * 10).toFixed(1)}px`);
+      logoCentro.style.setProperty('--ly', `${(ny * 8).toFixed(1)}px`);
+    }, { passive: true });
+
+    // Aparición progresiva de bloques al hacer scroll
+    const observados = document.querySelectorAll('.revelar');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    observados.forEach((el) => observer.observe(el));
+
+    // Botón para compartir la invitación
+    const btnCompartir = document.getElementById('btnCompartir');
+    const urlCanal = 'https://whatsapp.com/channel/0029Vb82vTX0gcfHb7QRRN1Y';
+    const textoCompartir = 'Te invito a unirte al Canal Oficial de WhatsApp de la Parroquia Nuestra Señora de la Medalla Milagrosa (Mosquera): ';
+
+    btnCompartir.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Parroquia Nuestra Señora de la Medalla Milagrosa',
+            text: textoCompartir,
+            url: urlCanal
+          });
+        } catch (_) {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(`${textoCompartir}${urlCanal}`);
+          btnCompartir.textContent = '¡Enlace copiado!';
+          setTimeout(() => {
+            btnCompartir.textContent = 'Compartir invitación';
+          }, 2500);
+        } catch (_) {
+          window.open(`https://wa.me/?text=${encodeURIComponent(textoCompartir + urlCanal)}`, '_blank');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
